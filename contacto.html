@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - KOSMO BEAUTY</title>
+    <!-- Carga de Tailwind CSS para un estilo moderno y responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Estilos personalizados para el fondo cósmico */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1A1A2E 0%, #16213E 50%, #0F3460 100%);
+            color: #E0E0E0;
+            min-height: 100vh;
+        }
+        .cosmic-bg {
+            background-image: url('https://placehold.co/1200x600/10002B/10002B');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .card {
+            backdrop-filter: blur(10px) brightness(80%);
+            background-color: rgba(26, 26, 46, 0.7);
+        }
+        .nav-link {
+            transition: color 0.3s, transform 0.2s;
+        }
+        .nav-link:hover {
+            color: #B6C3FF;
+            transform: translateY(-2px);
+            text-shadow: 0 0 8px rgba(182, 195, 255, 0.6);
+        }
+        .btn-primary {
+            background-color: #7958FF;
+            box-shadow: 0 4px 15px rgba(121, 88, 255, 0.4);
+            transition: all 0.3s;
+        }
+        .btn-primary:hover {
+            background-color: #5F42CC;
+            box-shadow: 0 6px 20px rgba(121, 88, 255, 0.6);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="cosmic-bg">
+    <!-- Encabezado y Navegación -->
+    <header class="sticky top-0 z-50 p-4 shadow-xl card bg-opacity-80">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <h1 class="text-3xl font-extrabold text-[#9A7AFF] tracking-widest uppercase">
+                KOSMO BEAUTY
+            </h1>
+            <nav class="hidden md:flex space-x-8">
+                <a href="index.html" class="nav-link text-lg font-medium text-white">Inicio</a>
+                <a href="catalogo.html" class="nav-link text-lg font-medium text-white">Catálogo</a>
+                <a href="contacto.html" class="nav-link text-lg font-medium text-white border-b-2 border-[#9A7AFF]">Contacto</a>
+            </nav>
+            <button class="md:hidden text-white text-2xl focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16-5.25h16.5" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Contenido Principal: Formulario de Contacto -->
+    <main class="max-w-xl mx-auto p-6 md:p-12">
+        <section class="card p-8 md:p-10 rounded-3xl shadow-2xl mt-10">
+            <h2 class="text-4xl font-bold text-white mb-2 text-center">
+                Conéctate con el Universo
+            </h2>
+            <p class="text-lg text-gray-300 mb-8 text-center">
+                ¿Tienes alguna duda estelar? ¡Contáctanos!
+            </p>
+
+            <!-- Formulario de Contacto -->
+            <form id="contactForm" onsubmit="handleFormSubmit(event)">
+                
+                <!-- Campo Nombre -->
+                <div class="mb-4">
+                    <label for="name" class="block text-sm font-medium text-gray-300 mb-1">Nombre Completo</label>
+                    <input type="text" id="name" name="name" required
+                        class="w-full px-4 py-2 bg-gray-800 border border-purple-700/50 rounded-lg text-white focus:ring-2 focus:ring-purple-400 focus:border-purple-400 placeholder-gray-500 transition duration-200">
+                </div>
+
+                <!-- Campo Email -->
+                <div class="mb-4">
+                    <label for="email" class="block text-sm font-medium text-gray-300 mb-1">Correo Electrónico</label>
+                    <input type="email" id="email" name="email" required
+                        class="w-full px-4 py-2 bg-gray-800 border border-purple-700/50 rounded-lg text-white focus:ring-2 focus:ring-purple-400 focus:border-purple-400 placeholder-gray-500 transition duration-200">
+                </div>
+
+                <!-- Campo Mensaje -->
+                <div class="mb-6">
+                    <label for="message" class="block text-sm font-medium text-gray-300 mb-1">Tu Mensaje Cósmico</label>
+                    <textarea id="message" name="message" rows="4" required
+                        class="w-full px-4 py-2 bg-gray-800 border border-purple-700/50 rounded-lg text-white focus:ring-2 focus:ring-purple-400 focus:border-purple-400 placeholder-gray-500 transition duration-200"></textarea>
+                </div>
+
+                <!-- Botón de Enviar -->
+                <button type="submit" class="btn-primary w-full py-3 text-lg font-bold text-white rounded-xl">
+                    Enviar Mensaje 🌌
+                </button>
+            </form>
+
+            <!-- Mensaje de confirmación (oculto por defecto) -->
+            <div id="successMessage" class="mt-6 p-4 bg-green-900/50 border border-green-700 rounded-lg text-center text-green-300 font-semibold hidden">
+                ¡Mensaje enviado con éxito! Te contactaremos pronto.
+            </div>
+            
+        </section>
+    </main>
+
+    <!-- Pie de Página (igual que en index.html) -->
+    <footer class="card mt-12 p-8 border-t border-purple-800/50 text-center">
+        <div class="max-w-7xl mx-auto">
+            <div class="space-x-4 mb-4 text-sm font-light">
+                <a href="terminos.html" class="text-gray-400 hover:text-white transition duration-200">Términos de Servicio</a>
+                <a href="privacidad.html" class="text-gray-400 hover:text-white transition duration-200">Política de Privacidad</a>
+            </div>
+            <div class="mb-4">
+                <a href="https://www.instagram.com/kosmo_beauty19?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" 
+                   class="inline-flex items-center text-pink-400 hover:text-white transition duration-200 text-lg font-semibold">
+                    <!-- Icono de Instagram (SVG inline) -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 mr-2">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                    @Kosmo_beauty19
+                </a>
+            </div>
+            <p class="text-sm text-gray-500">
+                &copy; 2025 KOSMO BEAUTY. Todos los derechos reservados. Empresa ficticia para el proyecto de TIC.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Función simple para manejar el envío del formulario
+        function handleFormSubmit(event) {
+            // Previene el envío real del formulario (ya que no hay backend)
+            event.preventDefault(); 
+            
+            // Oculta el formulario y muestra el mensaje de éxito
+            document.getElementById('contactForm').classList.add('hidden');
+            document.getElementById('successMessage').classList.remove('hidden');
+
+            // Opcional: Se podría enviar la data a un servicio en la vida real aquí.
+            console.log("Formulario de Contacto Enviado:");
+            console.log("Nombre:", document.getElementById('name').value);
+            console.log("Email:", document.getElementById('email').value);
+            console.log("Mensaje:", document.getElementById('message').value);
+        }
+    </script>
+</body>
+</html>

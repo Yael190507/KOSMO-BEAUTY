@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KOSMO BEAUTY - El Universo en tu Maquillaje</title>
+    <!-- Carga de Tailwind CSS para un estilo moderno y responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Estilos personalizados para el fondo cósmico */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1A1A2E 0%, #16213E 50%, #0F3460 100%);
+            color: #E0E0E0;
+            min-height: 100vh;
+        }
+        .cosmic-bg {
+            background-image: url('https://placehold.co/1200x600/10002B/10002B');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Efecto Parallax sutil */
+        }
+        .card {
+            backdrop-filter: blur(10px) brightness(80%);
+            background-color: rgba(26, 26, 46, 0.7); /* Fondo semi-transparente para el contenido */
+        }
+        .nav-link {
+            transition: color 0.3s, background-color 0.3s, transform 0.2s;
+        }
+        .nav-link:hover {
+            color: #B6C3FF;
+            transform: translateY(-2px);
+            text-shadow: 0 0 8px rgba(182, 195, 255, 0.6);
+        }
+        .btn-primary {
+            background-color: #7958FF;
+            box-shadow: 0 4px 15px rgba(121, 88, 255, 0.4);
+            transition: all 0.3s;
+        }
+        .btn-primary:hover {
+            background-color: #5F42CC;
+            box-shadow: 0 6px 20px rgba(121, 88, 255, 0.6);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="cosmic-bg">
+    <!-- Encabezado y Navegación (Fijo y Estrellado) -->
+    <header class="sticky top-0 z-50 p-4 shadow-xl card bg-opacity-80">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <!-- Logo de la Empresa -->
+            <h1 class="text-3xl font-extrabold text-[#9A7AFF] tracking-widest uppercase">
+                KOSMO BEAUTY
+            </h1>
+            
+            <!-- Menú de Navegación -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="index.html" class="nav-link text-lg font-medium text-white">Inicio</a>
+                <a href="catalogo.html" class="nav-link text-lg font-medium text-white">Catálogo</a>
+                <a href="contacto.html" class="nav-link text-lg font-medium text-white">Contacto</a>
+            </nav>
+
+            <!-- Menú de Hamburguesa para Móvil (Opcional, solo para referencia visual) -->
+            <button class="md:hidden text-white text-2xl focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Contenido Principal: Presentación de la Empresa -->
+    <main class="max-w-7xl mx-auto p-6 md:p-12">
+        <section class="card p-8 md:p-16 rounded-3xl mb-12 shadow-2xl">
+            <div class="flex flex-col lg:flex-row items-center gap-8">
+                <div class="lg:w-1/2">
+                    <span class="text-sm font-semibold uppercase text-purple-300">Explora la Galaxia</span>
+                    <h2 class="text-5xl md:text-6xl font-extrabold text-white mt-2 mb-4 leading-tight">
+                        KOSMO BEAUTY
+                    </h2>
+                    <p class="text-xl text-gray-300 mb-6">
+                        Somos la marca que fusiona la belleza terrestre con la majestuosidad del cosmos. Cada uno de nuestros productos captura la intensidad de una nebulosa, el brillo de una estrella y los colores profundos del espacio exterior.
+                    </p>
+                    <p class="text-lg text-gray-400 mb-8">
+                        Te invitamos a transformar tu rutina de maquillaje en una aventura intergaláctica.
+                    </p>
+                    <!-- Objetos para redirigirte a otros archivos (CTA Principal) -->
+                    <a href="catalogo.html" class="btn-primary inline-block px-8 py-3 text-lg font-bold text-white rounded-full transition duration-300">
+                        Ver Catálogo Ahora <span aria-hidden="true">&rarr;</span>
+                    </a>
+                </div>
+                <!-- Imagen de presentación (Placeholder cósmico) -->
+                <div class="lg:w-1/2 mt-8 lg:mt-0">
+                    <img 
+                        src="LOGO.jpg" 
+                        alt="Productos de maquillaje con diseño cósmico" 
+                        class="rounded-2xl shadow-xl transform hover:scale-[1.02] transition duration-500 ease-in-out"
+                        onerror="this.onerror=null; this.src='https://placehold.co/600x400/2A193D/C0C0C0?text=COSMO+BEAUTY+Logo'"
+                    >
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección de Navegación Rápida -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+            <a href="index.html" class="card p-6 rounded-2xl shadow-xl hover:shadow-purple-500/50 hover:bg-opacity-90 transition duration-300">
+                <div class="text-4xl mb-3 text-pink-400">✨</div>
+                <h3 class="text-xl font-bold text-white">Inicio</h3>
+                <p class="text-sm text-gray-400">Descubre nuestra misión.</p>
+            </a>
+            <a href="catalogo.html" class="card p-6 rounded-2xl shadow-xl hover:shadow-purple-500/50 hover:bg-opacity-90 transition duration-300">
+                <div class="text-4xl mb-3 text-green-400">🪐</div>
+                <h3 class="text-xl font-bold text-white">Catálogo</h3>
+                <p class="text-sm text-gray-400">Explora todos los productos.</p>
+            </a>
+            <a href="contacto.html" class="card p-6 rounded-2xl shadow-xl hover:shadow-purple-500/50 hover:bg-opacity-90 transition duration-300">
+                <div class="text-4xl mb-3 text-blue-400">🚀</div>
+                <h3 class="text-xl font-bold text-white">Contacto</h3>
+                <p class="text-sm text-gray-400">Habla con nosotros.</p>
+            </a>
+        </section>
+
+    </main>
+
+    <!-- Pie de Página (Copyright, Términos y Redes) -->
+    <footer class="card mt-12 p-8 border-t border-purple-800/50 text-center">
+        <div class="max-w-7xl mx-auto">
+            <!-- Enlaces Legales -->
+            <div class="space-x-4 mb-4 text-sm font-light">
+                <a href="terminos.html" class="text-gray-400 hover:text-white transition duration-200">Términos de Servicio</a>
+                <a href="privacidad.html" class="text-gray-400 hover:text-white transition duration-200">Política de Privacidad</a>
+            </div>
+            
+            <!-- Redes Sociales (Instagram) -->
+            <div class="mb-4">
+                <a href="https://www.instagram.com/kosmo_beauty19?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" 
+                   class="inline-flex items-center text-pink-400 hover:text-white transition duration-200 text-lg font-semibold">
+                    <!-- Icono de Instagram (SVG inline) -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 mr-2">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                    @Kosmo_beauty19
+                </a>
+            </div>
+
+            <!-- Copyright -->
+            <p class="text-sm text-gray-500">
+                &copy; 2025 KOSMO BEAUTY. Todos los derechos reservados. Empresa ficticia para el proyecto de TIC.
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

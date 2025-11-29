@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo - KOSMO BEAUTY</title>
+    <!-- Carga de Tailwind CSS para un estilo moderno y responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Estilos personalizados para el fondo cósmico */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1A1A2E 0%, #16213E 50%, #0F3460 100%);
+            color: #E0E0E0;
+            min-height: 100vh;
+        }
+        .cosmic-bg {
+            background-image: url('https://placehold.co/1200x600/10002B/10002B');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .card {
+            backdrop-filter: blur(10px) brightness(80%);
+            background-color: rgba(26, 26, 46, 0.7);
+        }
+        .nav-link {
+            transition: color 0.3s, transform 0.2s;
+        }
+        .nav-link:hover {
+            color: #B6C3FF;
+            transform: translateY(-2px);
+            text-shadow: 0 0 8px rgba(182, 195, 255, 0.6);
+        }
+        .product-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .product-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(121, 88, 255, 0.3);
+        }
+        .price-tag {
+            background-color: #5B21B6; /* Morado intenso */
+            box-shadow: 0 2px 10px rgba(91, 33, 182, 0.5);
+        }
+        /* Estilos para el Modal del Carrito */
+        .modal {
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+        }
+    </style>
+</head>
+<body class="cosmic-bg">
+
+    <!-- Encabezado y Navegación -->
+    <header class="sticky top-0 z-50 p-4 shadow-xl card bg-opacity-80">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <h1 class="text-3xl font-extrabold text-[#9A7AFF] tracking-widest uppercase">
+                KOSMO BEAUTY
+            </h1>
+            <nav class="flex items-center space-x-8">
+                <a href="index.html" class="nav-link hidden md:block text-lg font-medium text-white">Inicio</a>
+                <a href="catalogo.html" class="nav-link hidden md:block text-lg font-medium text-white border-b-2 border-[#9A7AFF]">Catálogo</a>
+                <a href="contacto.html" class="nav-link hidden md:block text-lg font-medium text-white">Contacto</a>
+                
+                <!-- Ícono del Carrito de Compras -->
+                <button id="cart-button" class="relative p-2 text-white hover:text-pink-400 transition" onclick="toggleCartModal(true)">
+                    <!-- Icono de Bolsa de Compras (Shopping Bag) -->
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.5 2.362-3.834c.148-.232.083-.55-.134-.693l-4.544-2.884a2.25 2.25 0 0 0-2.31 0L6.787 6.132a.54.54 0 0 0-.134.693l2.362 3.834m9.761-5.747 1.368-2.614C23.084 1.77 22.13 1 20.844 1.258l-5.65 1.13c-.279.056-.576.084-.874.084H6.626c-.298 0-.595-.028-.874-.084l-5.65-1.13C.87 1 0 1.77 0 2.628l1.368 2.614M12 19.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9Z" />
+                    </svg>
+                    <!-- Contador de Ítems en el Carrito -->
+                    <span id="cart-count" class="absolute top-0 right-0 block h-6 w-6 rounded-full ring-2 ring-[#1A1A2E] bg-pink-500 text-xs font-bold text-white flex items-center justify-center -mt-1 -mr-1">
+                        0
+                    </span>
+                </button>
+                <button class="md:hidden text-white text-2xl focus:outline-none">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                    </svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Contenido Principal: Catálogo de Productos -->
+    <main class="max-w-7xl mx-auto p-6 md:p-12">
+        <section class="mb-12 text-center card p-8 rounded-3xl shadow-2xl">
+            <h2 class="text-4xl md:text-5xl font-bold text-white mb-2">
+                Nuestro Catálogo Cósmico
+            </h2>
+            <p class="text-xl text-gray-300">
+                Productos estelares para un look fuera de este mundo.
+            </p>
+        </section>
+
+        <!-- Contenedor del Grid de Productos (Será llenado por JavaScript) -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            <!-- Los productos se inyectarán aquí por JS -->
+        </div>
+
+    </main>
+
+    <!-- Modal del Carrito (Oculto por defecto) -->
+    <div id="cart-modal" class="modal fixed inset-0 z-[60] flex items-center justify-center hidden">
+        <div class="card w-full max-w-lg mx-4 p-6 rounded-2xl shadow-3xl transform transition-all duration-300 scale-95" role="dialog" aria-modal="true">
+            <div class="flex justify-between items-center border-b border-purple-600 pb-3 mb-4">
+                <h3 class="text-3xl font-bold text-white">Tu Carrito Cósmico</h3>
+                <button class="text-gray-400 hover:text-white transition" onclick="toggleCartModal(false)">
+                    <!-- Icono de Cerrar (X) -->
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Lista de Ítems del Carrito -->
+            <div id="cart-items-list" class="max-h-80 overflow-y-auto space-y-4 pr-2">
+                <!-- Los ítems del carrito se inyectarán aquí por JS -->
+            </div>
+
+            <!-- Resumen y Botones -->
+            <div class="mt-6 pt-4 border-t border-purple-600">
+                <div class="flex justify-between items-center mb-4">
+                    <p class="text-xl font-bold text-purple-300">Total:</p>
+                    <p id="cart-total" class="text-2xl font-extrabold text-white">$0.00</p>
+                </div>
+                <button class="w-full py-3 bg-pink-600 text-white font-bold rounded-xl hover:bg-pink-700 transition duration-300 shadow-lg" onclick="handleCheckout()">
+                    Proceder al Pago
+                </button>
+                <button class="w-full mt-2 py-2 text-gray-400 font-medium rounded-xl hover:text-white hover:bg-gray-800 transition duration-300" onclick="clearCart()">
+                    Vaciar Carrito
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pie de Página -->
+    <footer class="card mt-12 p-8 border-t border-purple-800/50 text-center">
+        <div class="max-w-7xl mx-auto">
+            <!-- Enlaces Legales ACTUALIZADOS -->
+            <div class="space-x-4 mb-4 text-sm font-light">
+                <a href="terminos.html" class="text-gray-400 hover:text-white transition duration-200">Términos de Servicio</a>
+                <a href="privacidad.html" class="text-gray-400 hover:text-white transition duration-200">Política de Privacidad</a>
+            </div>
+             <div class="mb-4">
+                <a href="https://www.instagram.com/kosmo_beauty19?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" 
+                   class="inline-flex items-center text-pink-400 hover:text-white transition duration-200 text-lg font-semibold">
+                    <!-- Icono de Instagram (SVG inline) -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 mr-2">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                    @Kosmo_beauty19
+                </a>
+            </div>
+
+            <!-- Copyright -->
+            <p class="text-sm text-gray-500">
+                &copy; 2025 KOSMO BEAUTY. Todos los derechos reservados. Empresa ficticia para el proyecto de TIC.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Script de Lógica del Carrito (Solo JavaScript Local) -->
+    <script>
+        // Carrito de compras, se inicializa al cargar desde localStorage
+        let cart = [];
+
+        // Productos definidos en JavaScript (se mantienen los datos actualizados)
+        const products = [
+            { id: 'base-cosmos', name: 'Base Fluida Cosmos', category: 'Base de Maquillaje', description: 'Cobertura impecable que se siente ligera como el aire espacial. Acabado natural y duradero.', price: 32.99, img: 'Imagenes/1.png' },
+            { id: 'gloss-estrella', name: 'Gloss Burbuja Estelar', category: 'Brillo Labial (Gloss)', description: 'Brillo no pegajoso con destellos micro-cristalinos. Hidratación máxima para un efecto 3D.', price: 19.50, img: 'Imagenes/2.png' },
+            { id: 'delineador-cometa', name: 'Delineador Cola de Cometa', category: 'Delineador Líquido', description: 'Punta ultrafina y fórmula resistente al agua para trazos precisos y dramáticos. Color negro intenso.', price: 14.99, img: 'Imagenes/3.png' },
+            { id: 'labial-galaxia', name: 'Labial Mate Galaxia', category: 'Labial Mate', description: 'Color audaz y aterciopelado que dura horas sin resecar. Tonos inspirados en nebulosas lejanas.', price: 21.00, img: 'Imagenes/4.png' },
+            { id: 'contorno-jupiter', name: 'Contorno Sombra de Júpiter', category: 'Contorno en Barra', description: 'Fórmula cremosa y fácil de difuminar para definir pómulos y nariz. Tono frío universal.', price: 25.00, img: 'Imagenes/5.png' },
+            { id: 'corrector-lunar', name: 'Corrector Oculta Luna', category: 'Corrector Líquido', description: 'Alta cobertura para ojeras e imperfecciones. Enriquecido con vitaminas y de larga duración.', price: 17.50, img: 'Imagenes/6.png' },
+            { id: 'polvo-nebulosa', name: 'Polvo Compacto Nebulosa', category: 'Polvo Compacto', description: 'Fija el maquillaje y matifica la piel sin dejar efecto acartonado. Ligero como el polvo de estrellas.', price: 23.50, img: 'Imagenes/7.png' },
+            { id: 'rubor-solar', name: 'Rubor Sol Naciente', category: 'Rubor en Polvo', description: 'Tonos cálidos y radiantes que imitan el brillo del sol en el horizonte planetario. Alta pigmentación.', price: 20.00, img: 'Imagenes/8.png' },
+        ];
+        
+        // --- FUNCIONES DE ALMACENAMIENTO LOCAL ---
+
+        /**
+         * Carga el carrito desde localStorage o inicializa uno vacío.
+         */
+        function loadCart() {
+            const savedCart = localStorage.getItem('cosmo_beauty_cart');
+            if (savedCart) {
+                try {
+                    cart = JSON.parse(savedCart);
+                } catch (e) {
+                    console.error("Error al cargar el carrito de localStorage:", e);
+                    cart = [];
+                }
+            }
+            updateCartUI();
+        }
+
+        /**
+         * Guarda el estado actual del carrito en localStorage.
+         */
+        function saveCart() {
+            localStorage.setItem('cosmo_beauty_cart', JSON.stringify(cart));
+        }
+        
+        // --- INICIALIZACIÓN AL CARGAR LA PÁGINA ---
+        window.onload = function () {
+            // Cargar el carrito guardado
+            loadCart();
+            // Mostrar los productos
+            renderProducts();
+        }
+
+        // --- MANEJO DEL DOM Y RENDERIZADO DE PRODUCTOS ---
+
+        /**
+         * Renderiza las tarjetas de producto en el DOM.
+         */
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = products.map(product => `
+                <div class="product-card card rounded-xl overflow-hidden shadow-lg border border-purple-700/50">
+                    <!-- Ruta de imagen personalizada por el usuario: Imagenes/1.png, etc. -->
+                    <img src="${product.img}" alt="${product.name}" class="h-48 w-full object-cover"
+                         onerror="this.onerror=null; this.src='https://placehold.co/600x400/2A193D/C0C0C0?text=COSMO+BEAUTY+Producto'; this.alt='Imagen no disponible'">
+                    <div class="p-4">
+                        <h3 class="text-2xl font-semibold text-pink-400 mb-1">${product.name}</h3>
+                        <p class="text-sm text-gray-400 mb-2">${product.category}</p>
+                        <p class="text-gray-300 text-sm mb-4 line-clamp-3">${product.description}</p>
+                        <div class="flex justify-between items-center">
+                            <span class="price-tag text-white font-bold text-lg px-4 py-1 rounded-full">$${product.price.toFixed(2)}</span>
+                            <button onclick="addToCart('${product.id}')" class="text-sm text-purple-300 hover:text-white transition duration-200">
+                                Añadir al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /**
+         * Muestra u oculta el modal del carrito.
+         * @param {boolean} show - Si es true, muestra el modal; si es false, lo oculta.
+         */
+        window.toggleCartModal = function(show) {
+            const modal = document.getElementById('cart-modal');
+            if (show) {
+                // Asegurar que la UI del carrito esté actualizada antes de mostrar
+                updateCartUI(); 
+                modal.classList.remove('hidden');
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
+
+        // --- LÓGICA DEL CARRITO (EN MEMORIA Y LOCALSTORAGE) ---
+
+        /**
+         * Añade un producto al carrito o incrementa su cantidad.
+         * @param {string} productId - ID del producto a añadir.
+         */
+        window.addToCart = function(productId) {
+            const productInfo = products.find(p => p.id === productId);
+            if (!productInfo) {
+                console.error("Producto no encontrado:", productId);
+                return;
+            }
+
+            const existingItemIndex = cart.findIndex(item => item.productId === productId);
+
+            if (existingItemIndex > -1) {
+                // Si ya existe, incrementar la cantidad
+                cart[existingItemIndex].quantity += 1;
+            } else {
+                // Si es nuevo, añadirlo al carrito
+                cart.push({
+                    productId: productInfo.id,
+                    name: productInfo.name,
+                    price: productInfo.price,
+                    quantity: 1
+                });
+            }
+
+            saveCart();
+            updateCartUI();
+            console.log(`Producto ${productInfo.name} añadido al carrito. Cantidad total: ${cart.find(item => item.productId === productId).quantity}`);
+        }
+
+        /**
+         * Actualiza la cantidad de un producto en el carrito.
+         * @param {string} productId - ID del producto.
+         * @param {number} delta - +1 para incrementar, -1 para decrementar.
+         */
+        window.updateQuantity = function(productId, delta) {
+            const existingItemIndex = cart.findIndex(item => item.productId === productId);
+
+            if (existingItemIndex > -1) {
+                const currentQuantity = cart[existingItemIndex].quantity;
+                const newQuantity = currentQuantity + delta;
+
+                if (newQuantity <= 0) {
+                    // Si la cantidad es 0 o menos, eliminar el ítem
+                    cart.splice(existingItemIndex, 1);
+                    console.log(`Producto ${productId} eliminado del carrito.`);
+                } else {
+                    // Si la cantidad es mayor a 0, actualizarla
+                    cart[existingItemIndex].quantity = newQuantity;
+                    console.log(`Cantidad de ${productId} actualizada a ${newQuantity}.`);
+                }
+            }
+
+            saveCart();
+            updateCartUI();
+        }
+
+        /**
+         * Vacía completamente el carrito del usuario.
+         */
+        window.clearCart = function() {
+            // Se usa console.log en lugar de confirm() o alert()
+            console.log("¡Carrito vaciado!");
+            
+            cart = []; // Vaciar el array en memoria
+            saveCart(); // Guardar el carrito vacío en localStorage
+            updateCartUI(); // Actualizar la interfaz
+            toggleCartModal(false); // Ocultar el modal
+        }
+
+        /**
+         * Función simulada para el pago.
+         */
+        window.handleCheckout = function() {
+            const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+            if (total === 0) {
+                console.log("Tu carrito está vacío. ¡Añade algunos productos estelares!");
+                return;
+            }
+            
+            console.log(`¡Simulación de Pago Exitosa! Procesando pedido por $${total.toFixed(2)}.`);
+            
+            // Simular que el pedido se procesó y vaciar el carrito
+            clearCart(); 
+        }
+
+
+        // --- ACTUALIZACIÓN DE LA INTERFAZ DE USUARIO (UI) ---
+
+        /**
+         * Actualiza el contenido del modal del carrito y el contador de la barra de navegación.
+         */
+        function updateCartUI() {
+            const listContainer = document.getElementById('cart-items-list');
+            const cartCountElement = document.getElementById('cart-count');
+            const cartTotalElement = document.getElementById('cart-total');
+
+            // Calcular Total y Conteo
+            let totalItems = 0;
+            let totalPrice = 0;
+
+            if (cart.length === 0) {
+                listContainer.innerHTML = '<p class="text-center text-gray-500 py-6">El carrito está tan vacío como el espacio exterior.</p>';
+                cartCountElement.classList.add('hidden'); // Ocultar el contador si está vacío
+            } else {
+                listContainer.innerHTML = cart.map(item => {
+                    const subtotal = item.price * item.quantity;
+                    totalItems += item.quantity;
+                    totalPrice += subtotal;
+                    
+                    return `
+                        <div class="flex items-center justify-between p-3 rounded-lg bg-gray-800/50">
+                            <!-- Nombre y precio -->
+                            <div class="flex-grow min-w-0 mr-4">
+                                <p class="text-white font-medium truncate">${item.name}</p>
+                                <p class="text-sm text-purple-300">$${item.price.toFixed(2)} c/u</p>
+                            </div>
+                            
+                            <!-- Controles de Cantidad -->
+                            <div class="flex items-center space-x-2">
+                                <button onclick="updateQuantity('${item.productId}', -1)" class="text-white bg-red-600 w-6 h-6 rounded-full text-sm font-bold hover:bg-red-700 transition">
+                                    -
+                                </button>
+                                <span class="text-white font-bold w-6 text-center">${item.quantity}</span>
+                                <button onclick="updateQuantity('${item.productId}', 1)" class="text-white bg-green-600 w-6 h-6 rounded-full text-sm font-bold hover:bg-green-700 transition">
+                                    +
+                                </button>
+                            </div>
+
+                            <!-- Subtotal -->
+                            <p class="text-white font-bold ml-4 w-16 text-right">$${subtotal.toFixed(2)}</p>
+                        </div>
+                    `;
+                }).join('');
+                cartCountElement.classList.remove('hidden'); // Mostrar el contador si hay ítems
+            }
+            
+            // Actualizar contador y total en la UI
+            cartCountElement.textContent = totalItems;
+            cartTotalElement.textContent = `$${totalPrice.toFixed(2)}`;
+        }
+
+        // Exponer funciones globales para que los botones onclick las puedan usar
+        window.addToCart = window.addToCart;
+        window.updateQuantity = window.updateQuantity;
+        window.clearCart = window.clearCart;
+        window.handleCheckout = window.handleCheckout;
+        
+    </script>
+</body>
+</html>
